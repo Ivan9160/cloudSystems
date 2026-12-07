@@ -1,0 +1,235 @@
+/* Responsive file rows based on the actual available panel width. */
+.file-browser {
+  container-name: file-browser;
+  container-type: inline-size;
+}
+
+.file-browser .table-wrap {
+  overflow-x: hidden;
+}
+
+@container file-browser (max-width: 790px) {
+  .file-table,
+  .files-layout.has-detail .file-table {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .file-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .file-table tbody {
+    display: block;
+  }
+
+  .file-table tr {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "type name actions"
+      "type modified actions"
+      "type owner access";
+    align-items: center;
+    gap: 5px 12px;
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .file-table td {
+    grid-column: auto;
+    grid-row: auto;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .file-table .file-type-cell {
+    grid-area: type;
+    width: auto;
+  }
+
+  .file-table td:nth-child(2) {
+    grid-area: name;
+  }
+
+  .file-table td:nth-child(3) {
+    grid-area: modified;
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .file-table .file-owner {
+    grid-area: owner;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .file-table .file-access {
+    grid-area: access;
+    font-size: 11px;
+    text-align: right;
+    color: var(--muted);
+  }
+
+  .file-table td:last-child {
+    grid-area: actions;
+  }
+
+  .file-table .file-name-button {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .file-table .file-name-button > span {
+    width: 100%;
+  }
+
+  .file-table .file-actions {
+    justify-content: flex-end;
+  }
+
+  .file-table .file-actions .icon-button {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .file-table .file-owner::before {
+    content: "Owner: ";
+  }
+
+  .file-table .file-access::before {
+    content: "Access: ";
+  }
+}
+
+@container file-browser (max-width: 440px) {
+  .file-table tr {
+    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-areas:
+      "type name"
+      "type modified"
+      ". owner"
+      ". access"
+      ". actions";
+    gap: 5px 10px;
+  }
+
+  .file-table .file-access {
+    text-align: left;
+  }
+
+  .file-table .file-actions {
+    justify-content: flex-start;
+  }
+
+  .file-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1050px) {
+  .sidebar .nav-link {
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 2px;
+    font-size: 10px;
+    text-align: center;
+  }
+
+  .sidebar .nav-link > span:not(.app-icon) {
+    display: block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .sidebar-bottom .nav-link > span:not(.app-icon) {
+    font-size: 9px;
+  }
+
+  .main-content {
+    padding: 16px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .files-layout.has-detail {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 42%);
+  }
+}
+
+@media (min-width: 761px) and (max-width: 850px) {
+  .files-layout.has-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .files-layout.has-detail .file-browser {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .sidebar {
+    height: auto;
+  }
+
+  .sidebar .nav-link > span:not(.app-icon) {
+    display: block;
+  }
+}
+
+@container file-browser (min-width: 791px) {
+  .file-table {
+    table-layout: fixed;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .file-table th:first-child {
+    width: 64px;
+  }
+
+  .file-table th:nth-child(3) {
+    width: 18%;
+  }
+
+  .file-table th:nth-child(4) {
+    width: 20%;
+  }
+
+  .file-table th:nth-child(5) {
+    width: 17%;
+  }
+
+  .file-table th:last-child {
+    width: 120px;
+  }
+
+  .file-table td:nth-child(3),
+  .file-table .file-access {
+    white-space: normal;
+  }
+
+  .file-table .file-name-button {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+}

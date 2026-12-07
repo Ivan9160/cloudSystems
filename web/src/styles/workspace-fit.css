@@ -1,0 +1,214 @@
+/* Stable viewport layout and global upload action. */
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.shell {
+  width: 100%;
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.workspace {
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.main-content,
+.page-stack,
+.dashboard-grid,
+.stats-grid,
+.admin-stats,
+.files-layout,
+.files-main,
+.file-browser,
+.detail-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.main-content,
+.page-stack {
+  overflow: hidden;
+}
+
+.dashboard-grid > .panel,
+.detail-body,
+.file-browser .table-wrap,
+.file-grid,
+.admin-panel {
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+.sidebar .navigation {
+  margin-top: 24px;
+  min-width: 0;
+}
+
+.sidebar-upload {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.sidebar-upload > span:not(.app-icon) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.page-heading > div:first-child,
+.section-heading > div:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 761px) and (max-width: 1050px) {
+  .sidebar-upload {
+    flex-direction: column;
+    min-height: 60px;
+    padding: 8px 3px;
+    gap: 5px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 760px) {
+  .shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .workspace {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .sidebar {
+    grid-row: 2;
+    grid-column: 1;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    padding-inline: 5px;
+    gap: 3px;
+    overflow: hidden;
+  }
+
+  .sidebar .navigation,
+  .sidebar .sidebar-bottom {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    margin: 0;
+    gap: 3px;
+  }
+
+  .sidebar .navigation {
+    flex-grow: 3;
+  }
+
+  .sidebar-bottom:has(.nav-link:not(.mobile-logout)) {
+    flex-grow: 2;
+  }
+
+  .sidebar .nav-link,
+  .sidebar .sidebar-upload {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    width: auto;
+    margin: 0;
+    padding: 6px 2px;
+    gap: 3px;
+    min-height: 44px;
+    font-size: 10px;
+    text-align: center;
+  }
+
+  .sidebar .nav-link > span:not(.app-icon),
+  .sidebar-upload > span:not(.app-icon) {
+    display: block;
+    max-width: 100%;
+    font-size: 9px;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .sidebar-upload {
+    border-radius: 9px;
+  }
+
+  .sidebar .sidebar-upload > span:not(.app-icon) {
+    font-size: 0;
+  }
+
+  .sidebar .sidebar-upload > span:not(.app-icon)::after {
+    content: "Upload";
+    font-size: 9px;
+  }
+
+  .dashboard-grid {
+    grid-template-rows: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+
+  .dashboard-grid > .panel {
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .recent-row {
+    gap: 7px;
+  }
+
+  .recent-size {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .page-heading,
+  .section-heading {
+    gap: 6px;
+  }
+
+  .sidebar .nav-link > span:not(.app-icon) {
+    font-size: 8px;
+  }
+
+  .heading-actions .button {
+    padding-inline: 6px;
+  }
+}
+
+@media (max-height: 560px) and (max-width: 760px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-page .dashboard-grid {
+    overflow-y: auto;
+    grid-template-rows: minmax(100px, 1fr) minmax(100px, 1fr);
+  }
+}

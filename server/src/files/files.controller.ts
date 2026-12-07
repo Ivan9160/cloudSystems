@@ -73,6 +73,20 @@ export class FilesController {
     return this.files.createDownloadUrl(fileId, version, request.user, request);
   }
 
+  @Get("files/:fileId/permissions")
+  listPermissions(@Param("fileId") fileId: string, @Req() request: AuthenticatedRequest) {
+    return this.files.listPermissions(fileId, request.user);
+  }
+
+  @Get("files/:fileId/versions/:version/preview")
+  createPreviewUrl(
+    @Param("fileId") fileId: string,
+    @Param("version", ParseIntPipe) version: number,
+    @Req() request: AuthenticatedRequest
+  ) {
+    return this.files.createDownloadUrl(fileId, version, request.user, request, true);
+  }
+
   @Put("files/:fileId/permissions/:userId")
   updatePermission(
     @Param("fileId") fileId: string,

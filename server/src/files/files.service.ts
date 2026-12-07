@@ -312,7 +312,8 @@ export class FilesService {
     fileId: string,
     versionNumber: number,
     user: RequestUser,
-    request: AuthenticatedRequest
+    request: AuthenticatedRequest,
+    preview = false
   ) {
     await this.requirePermission(fileId, user, "canRead");
     const version = await this.prisma.fileVersion.findUnique({
@@ -327,19 +328,47 @@ export class FilesService {
     if (!version.s3VersionId) {
       throw new ConflictException("The stored S3 object version is missing");
     }
+    const previewTypes = new Set([
+      "application/pdf", "image/jpeg", "image/png", "image/gif", "image/webp",
+      "image/avif", "image/bmp", "text/plain", "video/mp4", "video/webm",
+      "audio/mpeg", "audio/ogg", "audio/wav"
+    ]);
+    if (preview && !previewTypes.has(version.mimeType.toLowerCase())) {
+      throw new ConflictException("Browser preview is not supported for this file type. Download the file instead.");
+    }
     const command = new GetObjectCommand({
       Bucket: this.bucket,
       Key: version.objectKey,
       VersionId: version.s3VersionId,
-      ResponseContentDisposition: `attachment; filename*=UTF-8''${safeName}`,
+      ResponseContentDisposition: `${preview ? "inline" : "attachment"}; filename*=UTF-8''${safeName}`,
       ResponseContentType: version.mimeType
     });
     const downloadUrl = await getSignedUrl(this.s3, command, { expiresIn: this.downloadTtl });
     await this.audit.record(request, "DOWNLOAD_URL_ISSUED", "FileVersion", version.id, {
       fileId,
-      version: versionNumber
+      version: versionNumber,
+      preview
     });
     return { downloadUrl, expiresIn: this.downloadTtl };
+  }
+
+  async listPermissions(fileId: string, actor: RequestUser) {
+    const file = await this.prisma.storedFile.findUnique({ where: { id: fileId } });
+    if (!file) {
+      throw new NotFoundException("File not found");
+    }
+    if (actor.role !== "ADMIN" && file.ownerId !== actor.id) {
+      throw new ForbiddenException("Only the file owner or an administrator can manage permissions");
+    }
+    return this.prisma.filePermission.findMany({
+      where: { fileId },
+      select: {
+        userId: true,
+        canRead: true,
+        canWrite: true,
+        canUpdate: true
+      }
+    });
   }
 
   async updatePermission(
