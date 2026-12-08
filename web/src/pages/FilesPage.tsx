@@ -97,7 +97,7 @@ export function FilesPage({ user, store, selectedId, select, openUpload, search 
 
       <div>
 
-        <span className="eyebrow">FILE MANAGEMENT</span>
+        
 
         <h1>Files</h1>
 

@@ -39,7 +39,7 @@ export function DashboardPage({ user, files, loading, openFiles, openFile, uploa
 
     <section className="stats-grid">
 
-      {stats.map(stat => <article className="panel stat-card" key={stat.label}>
+      {stats.map(stat => <article className="stat-card" key={stat.label}>
 
         <span className="stat-icon">
 

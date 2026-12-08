@@ -136,9 +136,6 @@
   color: var(--accent-teal);
 }
 
-.login-screen {
-  background: radial-gradient(ellipse at 12% 15%, var(--primary-soft), transparent 55%), radial-gradient(ellipse at 90% 85%, var(--login-wash), transparent 55%), var(--background);
-}
 
 @media (max-width: 850px) {
   .files-layout.has-detail .files-main {

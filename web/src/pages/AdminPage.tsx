@@ -74,25 +74,16 @@ export function AdminPage() {
 
 
     <div className="page-heading">
-
       <div>
-
-        <span className="eyebrow">ADMINISTRATION</span>
-
         <h1>Admin panel</h1>
-
-        <p>Manage workspace accounts and review recorded system events.</p>
-
       </div>
-
       <button className="button secondary" disabled={loading} onClick={() => void refresh()}><Icon name="refresh" size={17} /> Refresh</button>
-
     </div>
 
 
     <div className="admin-stats">
 
-      {[{ label: "Total accounts", value: users.length, icon: "users" }, { label: "Administrators", value: users.filter(user => user.role === "ADMIN").length, icon: "shield" }, { label: "Recent audit entries", value: audit.length, icon: "clock" }].map(stat => <article className="panel stat-card" key={stat.label}>
+      {[{ label: "Total accounts", value: users.length, icon: "users" }, { label: "Administrators", value: users.filter(user => user.role === "ADMIN").length, icon: "shield" }, { label: "Recent audit entries", value: audit.length, icon: "clock" }].map(stat => <article className="stat-card" key={stat.label}>
 
         <span className="stat-icon">
 
@@ -270,7 +261,7 @@ export function AdminPage() {
 
       </div> : <>
 
-        <div className="audit-caption">Latest 250 recorded events maximum. A download URL event records link issuance, not completed downloads.</div>
+        <div className="audit-caption">Latest 250 recorded events maximum.</div>
 
         <div className="table-wrap">
 

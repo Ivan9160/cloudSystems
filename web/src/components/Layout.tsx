@@ -1,14 +1,16 @@
 import type { ReactNode } from "react";
 import type { Page, User } from "../types";
 import { Icon } from "./Icon";
-export function Brand() {
-  return (<div className="brand">
+import { ThemeSwitch } from "./ThemeSwitch";
+export function Brand({ heading = false }: { heading?: boolean }) {
+  const Tag = heading ? "h1" : "div";
 
-    <img className="brand-mark" src={`${import.meta.env.BASE_URL}icons/cloudsync.svg`} alt="" />
-
-    <span>Cloud<span className="brand-accent">Sync</span></span>
-
-  </div>);
+  return (
+    <Tag className={heading ? "brand login-brand" : "brand"}>
+      <span className="brand-mark"><Icon name="cloudsync" size={28} /></span>
+      <span>Cloud<span className="brand-accent">Sync</span></span>
+    </Tag>
+  );
 }
 export function Layout({ user, page, navigate, logout, busy, search, onSearch, onUpload, children }: {
   user: User;
@@ -115,6 +117,8 @@ export function Layout({ user, page, navigate, logout, busy, search, onSearch, o
           </button>}
 
         </label>
+
+        <ThemeSwitch />
 
       </header>
 

@@ -9,7 +9,7 @@
     align-items: center;
   }
 
-  .sidebar .brand > span,
+  .sidebar .brand > span:not(.brand-mark),
   .sidebar .nav-link > span:not(.app-icon),
   .sidebar .profile-text,
   .sidebar .profile .avatar {
