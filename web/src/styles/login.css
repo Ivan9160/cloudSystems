@@ -1,0 +1,197 @@
+/* Single full-viewport sign-in composition, with a cloud-transfer illustration. */
+.login-screen {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 64px 24px 24px;
+  background:
+    radial-gradient(ellipse at 50% 40%, var(--background) 10%, transparent 64%),
+    radial-gradient(ellipse at 82% 86%, var(--login-halo), transparent 62%),
+    var(--background);
+}
+
+.login-theme {
+  position: absolute;
+  z-index: 3;
+  top: max(18px, env(safe-area-inset-top));
+  right: max(24px, env(safe-area-inset-right));
+}
+
+.login-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-image: radial-gradient(var(--login-pattern) 1px, transparent 1px);
+  background-size: 25px 25px;
+}
+
+.transfer-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(1050px, 125vw);
+  aspect-ratio: 1.75;
+  border: 1px solid var(--login-line);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-24deg);
+  opacity: .55;
+}
+
+.orbit-inner {
+  width: min(850px, 100vw);
+  border-style: dashed;
+  transform: translate(-50%, -50%) rotate(24deg);
+}
+
+.transfer-symbol {
+  position: absolute;
+  color: var(--login-line);
+}
+
+.symbol-cloud {
+  right: 6%;
+  bottom: 8%;
+  opacity: .58;
+}
+
+
+.login-form-area {
+  width: min(100%, 410px);
+  min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 5px 12px;
+  scrollbar-width: thin;
+  animation: sign-in-enter 360ms ease-out both;
+}
+
+.login-form-area .login-brand {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: clamp(42px, 7vw, 58px);
+  line-height: 1.1;
+  letter-spacing: -.085em;
+  overflow-wrap: normal;
+  margin: 0;
+}
+
+.login-brand .brand-mark {
+  width: 58px;
+  height: 58px;
+  flex-basis: 58px;
+  border-radius: 17px;
+}
+
+.login-brand .brand-mark .app-icon {
+  width: 40px !important;
+  height: 40px !important;
+}
+
+.login-intro {
+  text-align: center;
+  font-size: 16px;
+  margin: 12px 0 34px;
+}
+
+.login-form {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+}
+
+.login-form h2 {
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+
+.login-form input,
+.login-submit {
+  min-height: 49px;
+  border-radius: 9px;
+}
+
+.login-form input {
+  background: var(--raised-surface);
+}
+
+.login-form input:focus {
+  border-color: var(--focus);
+}
+
+.login-submit {
+  justify-content: space-between;
+  margin-top: 3px;
+  font-size: 14px;
+}
+
+.login-form > small {
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@keyframes transfer-float {
+  from { transform: translateY(-7px); }
+  to { transform: translateY(11px); }
+}
+
+@keyframes sign-in-enter {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 760px) {
+  .login-screen {
+    padding-inline: 22px;
+  }
+
+  .transfer-symbol {
+    display: none;
+  }
+
+  .transfer-orbit {
+    opacity: .25;
+  }
+}
+
+@media (max-width: 370px) {
+  .login-form-area .login-brand {
+    font-size: 37px;
+    gap: 9px;
+  }
+
+  .login-brand .brand-mark {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+  }
+}
+
+@media (max-height: 560px) {
+  .login-screen {
+    padding-block: 48px 10px;
+  }
+
+  .login-intro {
+    margin: 6px 0 16px;
+  }
+
+  .login-form {
+    gap: 9px;
+  }
+
+  .login-form input,
+  .login-submit {
+    min-height: 40px;
+  }
+}
